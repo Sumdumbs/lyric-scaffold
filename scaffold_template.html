@@ -1,0 +1,715 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lyric Scaffold</title>
+<style>
+  :root { --bg:#101014; --card:#1a1a22; --card2:#14141c; --ink:#e8e6e0; --muted:#9a97a0; --dim:#6b6870; --accent:#d4a017; --good:#7dbb7d; --warn:#d4a36b; --line:#2c2c38; }
+  * { box-sizing: border-box; }
+  body { margin:0; background:var(--bg); color:var(--ink);
+         font-family: Georgia, 'Times New Roman', serif; }
+  header { padding:20px 22px 14px; border-bottom:1px solid var(--line); }
+  h1 { margin:0 0 10px; font-size:22px; letter-spacing:2px; }
+  h1 span { color:var(--accent); }
+  #controls { display:flex; gap:8px; flex-wrap:wrap; align-items:center; }
+  select, button, input[type=text] { background:var(--card); color:var(--ink); border:1px solid var(--line);
+                   padding:8px 14px; border-radius:6px; font:inherit; }
+  button:hover { border-color:var(--accent); }
+  button.primary { background:var(--accent); color:#16130a; font-weight:bold; }
+  button:disabled { opacity:.4; cursor:not-allowed; }
+  label.fam { display:inline-flex; align-items:center; gap:5px; font-size:14px; color:var(--muted); cursor:pointer; user-select:none; }
+  main { padding:16px 22px 60px; max-width:860px; }
+  #meta { color:var(--muted); font-size:13px; margin:0 0 12px; line-height:1.5; }
+  #titleRow { margin:14px 0 4px; }
+  #titleRow input { width:100%; font-size:17px; padding:9px 12px; }
+  .panel { background:var(--card); border:1px solid var(--line); border-radius:8px; padding:14px 14px 10px; margin-bottom:16px; }
+  .panel.repeat { opacity:.85; border-style:dashed; background:var(--card2); }
+  .secHead { display:flex; align-items:baseline; gap:10px; flex-wrap:wrap; margin-bottom:2px; }
+  .secHead h2 { margin:0; font-size:15px; letter-spacing:1px; color:var(--accent); }
+  .secHead .meta { color:var(--dim); font-size:12px; }
+  .secHead .spacer { flex:1; }
+  .secHead button { padding:3px 9px; font-size:12px; border-radius:4px; }
+  .job { color:var(--muted); font-size:13px; font-style:italic; margin:0 0 10px; }
+  .note { color:var(--dim); font-size:12px; margin:6px 0 0; }
+  .donelab { color:var(--dim); font-size:11px; letter-spacing:2px; text-transform:uppercase; margin:12px 0 5px; }
+  .done { background:var(--card2); border:1px solid var(--line); border-radius:6px;
+          padding:10px 14px; font-size:15px; line-height:1.8; color:var(--ink); }
+  .done span { display:block; min-height:1.5em; cursor:text; }
+  .done span[contenteditable]:hover { background:rgba(212,160,23,.05); }
+  .done span[contenteditable]:focus { outline:none; background:rgba(212,160,23,.09); }
+  .done .blank { color:var(--dim); }
+  .done .hookblank { color:var(--accent); }
+  .row { display:flex; align-items:center; gap:7px; margin-bottom:7px; }
+  .tag { min-width:24px; text-align:center; font-weight:bold; color:var(--muted); }
+  .tag.A { color:var(--accent); }
+  .syll { min-width:34px; text-align:center; font-size:12px; color:var(--dim); border:1px solid var(--line); border-radius:4px; padding:2px 0; }
+  .row input[type=text] { flex:1; padding:7px 10px; font-size:15px; border-radius:4px; }
+  .row input[type=text].owned { border-color:var(--accent); }
+  .row .cnt { min-width:26px; text-align:center; font-size:11px; color:var(--dim); }
+  .row .cnt.good { color:var(--good); }
+  .row .cnt.warn { color:var(--warn); }
+  .row button { padding:3px 8px; border-radius:4px; font-size:14px; background:var(--card2); }
+  .row button.on { border-color:var(--accent); color:var(--accent); }
+  .dice, .clear { background:none !important; border:none !important; cursor:pointer; }
+  .dice:hover, .clear:hover { color:var(--accent); }
+  .clear { color:var(--dim); font-size:12px; }
+  .preview { white-space:pre-wrap; line-height:1.7; font-size:15px; color:var(--muted); padding:2px 22px; }
+  .preview b { color:var(--ink); font-weight:normal; }
+  #exportBar { display:flex; gap:8px; flex-wrap:wrap; margin:4px 0 14px; }
+  input::placeholder { color:var(--dim); font-style:italic; }
+  .hook input::placeholder { color:var(--accent); }
+  @media (prefers-reduced-motion: no-preference) { .row, .panel { transition: border-color .12s ease; } }
+</style>
+</head>
+<body>
+<header>
+  <h1>LYRIC <span>SCAFFOLD</span> <small id="ver" style="font-size:11px;color:var(--muted);letter-spacing:1px;"></small></h1>
+  <div id="controls">
+    <select id="formSelect"></select>
+    <select id="levelSelect"></select>
+    <select id="moodSelect" title="Mood flavors the autofill tone (adjectives, verbs, imagery) and seed lines"></select>
+    <select id="themeSelect" title="Theme adds subject vocabulary (nouns, people, places) and seed lines"></select>
+    <select id="styleSelect" title="Music style for the exported STYLE/EXCLUDE fields (Any = the form's built-in sound)"></select>
+    <label class="fam" title="Strips swear words from auto-picked words"><input type="checkbox" id="familyBox"> Family mode</label>
+    <button id="btnReroll" title="New seed lines for every pre-filled line that isn't pinned or hand-written">🎲 Reroll prefill</button>
+    <button id="btnNew" title="Wipe the whole sheet and start fresh">New scaffold</button>
+  </div>
+  <div id="exportBar">
+    <button class="primary" id="btnCopyAll">Copy all (Suno)</button>
+    <button id="btnCopyStyle">Copy STYLE</button>
+    <button id="btnCopyExclude">Copy EXCLUDE</button>
+    <button id="btnCopyLyrics">Copy LYRICS</button>
+    <button id="btnCopyMap">Copy worksheet map</button>
+  </div>
+</header>
+<main>
+  <p id="meta"></p>
+  <div id="titleRow"><input type="text" id="titleInput" placeholder="Song title (optional — lands on top of the Suno sheet)"></div>
+  <div id="sheet"></div>
+</main>
+<script>
+"use strict";
+const DB = __DBJSON__;
+const BUILD = "__BUILD__";
+
+// ---------- utils ----------
+const $$ = s => document.querySelector(s);
+const randi = n => Math.floor(Math.random() * n);
+function pickOne(arr, used) {
+  // prefer unused indices; reset when exhausted
+  let pool = arr.map((_, i) => i).filter(i => !used || !used.has(i));
+  if (!pool.length) { if (used) used.clear(); pool = arr.map((_, i) => i); }
+  const i = pool[randi(pool.length)];
+  if (used) used.add(i);
+  return i;
+}
+function sampleNew(bankLen, usedSet) {
+  const i = pickOne(Array.from({length: bankLen}, (_, k) => k), usedSet);
+  return i;
+}
+const TOKEN_RE = /\(([A-Z][A-Z-]*)\)/g;
+const ADULT_WORDS = new Set(DB.adult_words || []);
+function flavorIds() {
+  return {
+    mood: S.mood && S.mood !== "any" ? S.mood : null,
+    theme: S.theme && S.theme !== "any" ? S.theme : null,
+  };
+}
+function seedPoolFor(role, opts) {
+  const pool = (DB.seed_banks[role] || []).slice();
+  const push = (banks, id) => {
+    if (id && banks[id]) for (const l of (banks[id][role] || [])) pool.push(l, l); // flavored lines carry double weight
+  };
+  push(DB.mood_seed_banks, opts.mood);
+  push(DB.theme_seed_banks, opts.theme);
+  return pool;
+}
+function seedSourceOf(raw, role, opts) {
+  if (opts.mood && DB.mood_seed_banks && DB.mood_seed_banks[opts.mood] &&
+      (DB.mood_seed_banks[opts.mood][role] || []).indexOf(raw) >= 0) return "mood";
+  if (opts.theme && DB.theme_seed_banks && DB.theme_seed_banks[opts.theme] &&
+      (DB.theme_seed_banks[opts.theme][role] || []).indexOf(raw) >= 0) return "theme";
+  return "base";
+}
+function wordPoolFor(tok, family, opts) {
+  let ex = ((DB.word_bank[tok] || {}).examples || []).slice();
+  const add = (banks, id) => { if (id && banks[id] && banks[id][tok]) ex = ex.concat(banks[id][tok]); };
+  add(DB.mood_word_banks, opts.mood);
+  add(DB.theme_word_banks, opts.theme);
+  if (family) ex = ex.filter(w => !ADULT_WORDS.has(w));
+  if (!ex.length) ex = ((DB.word_bank[tok] || {}).examples || []).slice();
+  return ex;
+}
+function resolveTokens(seed, family, usedWords, opts) {
+  opts = opts || {};
+  return seed.replace(TOKEN_RE, (m, tok) => {
+    const ex = wordPoolFor(tok, family, opts);
+    if (!ex.length) return m;
+    if (!usedWords[tok]) usedWords[tok] = new Set();
+    const i = pickOne(ex, usedWords[tok]);
+    return ex[i];
+  });
+}
+function countSyllables(text) {
+  const words = text.replace(/[^A-Za-z' -]/g, " ").split(/\s+/).filter(Boolean);
+  let total = 0;
+  for (const w of words) {
+    const groups = w.match(/[aeiouy]+/gi) || [];
+    let n = groups.length || 1;
+    if (n > 1 && /e$/i.test(w) && !/[aeiouy]e$/i.test(w.slice(0, -1))) n -= 1;
+    total += n;
+  }
+  return total;
+}
+function esc(s) {
+  return s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+}
+
+// ---------- engine (pure, testable) ----------
+function buildScaffold(formId, levelName, family, opts) {
+  opts = opts || {};
+  const form = DB.forms[formId];
+  const lv = DB.levels[levelName];
+  const usedWords = {};
+  const sectionCache = {};
+  const sections = [];
+  for (const def of form.sections) {
+    let lines = null, mirrorOf = null;
+    if (def.repeatOf) {
+      lines = sectionCache[def.repeatOf];
+      mirrorOf = def.repeatOf;
+    } else {
+      lines = [];
+      const [sMin, sMax] = def.syll;
+      const pool = seedPoolFor(def.role, opts);
+      const prob = lv.prob[def.role] || 0;
+      const usedSeeds = new Set();
+      for (let i = 0; i < def.lines; i++) {
+        const rhyme = def.rhyme[i % def.rhyme.length];
+        const syll = sMin + randi(sMax - sMin + 1);
+        const hookLine = !!(def.hookLine && i === def.lines - 1);
+        let prefill = false, text = "", seedRaw = null, seedSrc = null;
+        if (!hookLine && pool.length && prob > 0 && Math.random() < prob) {
+          prefill = true;
+          const si = sampleNew(pool.length, usedSeeds);
+          seedRaw = pool[si];
+          text = resolveTokens(seedRaw, family, usedWords, opts);
+          seedSrc = seedSourceOf(seedRaw, def.role, opts);
+        }
+        lines.push({ text, prefill, rhyme, syll, hookLine, seedRaw, seedSrc });
+      }
+      // AAB blues style: listed pairs share ONE line object, so typing
+      // into either row updates both (classic "repeat the line").
+      if (def.repeatPairs) {
+        for (const [a, b] of def.repeatPairs) {
+          if (a !== undefined && b !== undefined && a < lines.length && b < lines.length) {
+            lines[b] = lines[a];
+          }
+        }
+      }
+      sectionCache[def.name] = lines;
+    }
+    let header = def.header;
+    if (!header && mirrorOf) {
+      const src = form.sections.find(s => s.name === mirrorOf);
+      header = src ? src.header : null;
+    }
+    sections.push({ name: def.name, def, lines, mirrorOf, header });
+  }
+  return sections;
+}
+function assignSeedTo(L, role, family, usedWords, opts) {
+  const pool = seedPoolFor(role, opts || {});
+  if (!pool.length) return false;
+  const raw = pool[randi(pool.length)];
+  L.text = resolveTokens(raw, family, usedWords, opts || {});
+  L.prefill = true;
+  L.owned = false;
+  L.seedRaw = raw;
+  L.seedSrc = seedSourceOf(raw, role, opts || {});
+  return true;
+}
+function lineRole(section) { return section.def.role; }
+
+// ---------- state ----------
+const S = { formId: null, level: "worksheet", family: false, title: "", mood: "any", theme: "any", style: "any", sections: null, edits: {} };
+let DUPES = new Map(); // line object -> bound row inputs (blues repeats + cmp editing)
+function idxKey(si, ri) { return si + ":" + ri; }
+function liveForm() { return DB.forms[S.formId]; }
+function liveLevel() { return DB.levels[S.level]; }
+function liveStyle() {
+  if (S.style && S.style !== "any" && DB.styles[S.style]) {
+    return { style: DB.styles[S.style].style, exclude: DB.styles[S.style].exclude, label: DB.styles[S.style].label };
+  }
+  const f = liveForm();
+  return { style: f.style, exclude: f.exclude, label: null };
+}
+function displayHeader(sec) {
+  // when a music style is chosen, its per-role cue REPLACES the form's
+  // production cue inside the section's existing bracket — no new section.
+  const raw = sec.header || "";
+  const sh = (S.style && S.style !== "any" && DB.style_headers && DB.style_headers[S.style])
+    ? DB.style_headers[S.style] : null;
+  if (sh && sh[sec.def.role]) {
+    const base = raw.includes(" \u2014 ") ? raw.split(" \u2014 ")[0] : (raw || "[" + sec.name);
+    return base + " \u2014 " + sh[sec.def.role] + "]";
+  }
+  return raw || sec.name;
+}
+
+function build(opts) {
+  opts = opts || {};
+  S.sections = buildScaffold(S.formId, S.level, S.family, flavorIds());
+  // re-apply edits (hand-written lines) by position
+  const keep = opts.keepDirty ? { ...S.edits } : {};
+  S.edits = {};
+  for (const [k, v] of Object.entries(keep)) {
+    const [si, ri] = k.split(":").map(Number);
+    const sec = S.sections[si];
+    if (sec && !sec.mirrorOf && sec.lines[ri] !== undefined && (v.text || v.pin)) {
+      const L = sec.lines[ri];
+      L.text = v.text || "";
+      L.owned = true; L.pinned = !!v.pin; L.prefill = false;
+      v.text = v.text || ""; v.pin = !!v.pin;
+      S.edits[k] = v;
+    }
+  }
+  render();
+}
+function loadState() {
+  let raw = null;
+  try { raw = localStorage.getItem("scaffold_v1"); } catch (e) {}
+  if (raw) {
+    try {
+      const st = JSON.parse(raw);
+      if (st.formId && DB.forms[st.formId] && DB.levels[st.level]) {
+        S.formId = st.formId; S.level = st.level;
+        S.family = !!st.family; S.title = st.title || "";
+        S.mood = DB.moods[st.mood] ? st.mood : "any";
+        S.theme = DB.themes[st.theme] ? st.theme : "any";
+        S.style = DB.styles[st.style] ? st.style : "any";
+        S.edits = st.edits || {};
+        fillControls();
+        return true;
+      }
+    } catch (e) {}
+  }
+  return false;
+}
+function saveState() {
+  try {
+    localStorage.setItem("scaffold_v1", JSON.stringify({
+      formId: S.formId, level: S.level, family: S.family,
+      title: S.title, mood: S.mood, theme: S.theme, style: S.style, edits: S.edits,
+    }));
+  } catch (e) {}
+}
+function fillControls() {
+  const fs = $$("#formSelect");
+  fs.innerHTML = Object.values(DB.forms).map(f =>
+    '<option value="' + f.id + '">' + f.label + "</option>").join("");
+  fs.value = S.formId;
+  const ls = $$("#levelSelect");
+  ls.innerHTML = Object.entries(DB.levels).map(([k, v]) =>
+    '<option value="' + k + '">' + v.label + "</option>").join("");
+  ls.value = S.level;
+  const ms = $$("#moodSelect");
+  ms.innerHTML = Object.entries(DB.moods).map(([k, v]) =>
+    '<option value="' + k + '">' + v.label + "</option>").join("");
+  ms.value = S.mood;
+  const ts = $$("#themeSelect");
+  ts.innerHTML = Object.entries(DB.themes).map(([k, v]) =>
+    '<option value="' + k + '">' + v.label + "</option>").join("");
+  ts.value = S.theme;
+  const ss = $$("#styleSelect");
+  ss.innerHTML = Object.entries(DB.styles).map(([k, v]) =>
+    '<option value="' + k + '">' + v.label + "</option>").join("");
+  ss.value = S.style;
+  $$("#familyBox").checked = S.family;
+  $$("#titleInput").value = S.title;
+}
+
+// ---------- render ----------
+function render() {
+  const form = liveForm();
+  $$("#meta").innerHTML =
+    "<b style='color:var(--ink)'>" + form.label + "</b> — " + form.desc +
+    "<br>Fill level: <b style='color:var(--ink)'>" + liveLevel().label + "</b> — " + liveLevel().desc +
+    "<br>Flavor: <b style='color:var(--ink)'>" + DB.moods[S.mood].label + "</b> + <b style='color:var(--ink)'>" + DB.themes[S.theme].label +
+    "</b> — mood steers the tone words, theme steers the subject words, both steer seed lines." +
+    "<br>Sound: <b style='color:var(--ink)'>" + DB.styles[S.style].label + "</b> — feeds the Suno STYLE/EXCLUDE fields." +
+    "<br><span style='color:var(--dim)'>Letters rhyme with their letter (X = free) · the number is your syllable target · gold pin = your line, dice won't touch it · 🎲 per-section also fills blank lines.</span>";
+  const sheet = $$("#sheet");
+  sheet.innerHTML = "";
+  DUPES = new Map(); // rebuilt each render
+  S.sections.forEach((sec, si) => {
+    const panel = document.createElement("div");
+    panel.className = "panel" + (sec.mirrorOf ? " repeat" : "");
+    const head = document.createElement("div");
+    head.className = "secHead";
+    const h2 = document.createElement("h2");
+    h2.textContent = displayHeader(sec);
+    head.appendChild(h2);
+    head.appendChild(Object.assign(document.createElement("span"), {
+      className: "meta",
+      textContent: sec.mirrorOf ? ("mirror of " + sec.mirrorOf) :
+        (sec.lines.length === 0 ? "instrumental — no lyrics" :
+        sec.def.rhyme.filter((v, i, a) => a.indexOf(v) === i).join("") + " · " + sec.def.syll[0] + "–" + sec.def.syll[1] + " syll/line"),
+    }));
+    if (!sec.mirrorOf && sec.lines.length > 0) {
+      head.appendChild(Object.assign(document.createElement("span"), { className: "spacer" }));
+      const d = document.createElement("button");
+      d.textContent = "🎲";
+      d.title = "Re-seed pre-filled lines and fill blank lines (never touches pinned/hand-written)";
+      d.onclick = () => { diceSection(si); };
+      head.appendChild(d);
+    }
+    panel.appendChild(head);
+    if (!sec.mirrorOf && DB.jobs[sec.def.role]) {
+      panel.appendChild(Object.assign(document.createElement("div"), {
+        className: "job", textContent: DB.jobs[sec.def.role],
+      }));
+    }
+    if (sec.mirrorOf) {
+      const pv = document.createElement("div");
+      pv.className = "preview";
+      pv.id = "pv" + si;
+      panel.appendChild(pv);
+      if (sec.def.header) {
+        panel.appendChild(Object.assign(document.createElement("div"), {
+          className: "note",
+          textContent: "Same words as the first " + sec.mirrorOf + " — edit it there.",
+        }));
+      }
+      panel.__pv = pv;
+    } else if (sec.lines.length > 0) {
+      sec.lines.forEach((L, ri) => {
+        const row = document.createElement("div");
+        row.className = "row" + (L.hookLine ? " hook" : "");
+        row.appendChild(Object.assign(document.createElement("span"), {
+          className: "tag" + (L.rhyme === "A" ? " A" : ""),
+          textContent: L.rhyme,
+        }));
+        row.appendChild(Object.assign(document.createElement("span"), {
+          className: "syll",
+          textContent: L.syll + " syll",
+          title: "Syllable target for this line",
+        }));
+        const inp = document.createElement("input");
+        inp.type = "text";
+        inp.value = L.text;
+        inp.placeholder = L.hookLine
+          ? "★ THE HOOK — the line everyone walks out humming"
+          : (L.text ? "" : "write it…");
+        inp.autocomplete = "off";
+        if (L.owned) inp.classList.add("owned");
+        inp.addEventListener("input", () => {
+          L.text = inp.value;
+          L.owned = inp.value.trim().length > 0;
+          L.prefill = false;
+          updateCount(row, inp, L);
+          inp.classList.toggle("owned", L.owned);
+          // mirror the text into any row sharing this line object (blues repeat)
+          for (const sib of (DUPES.get(L) || [])) {
+            if (sib === inp) continue;
+            sib.value = L.text;
+            sib.classList.toggle("owned", L.owned);
+            const srow = sib.closest(".row");
+            if (srow) updateCount(srow, sib, L);
+          }
+          saveEdit(si, ri, L);
+          refreshPreviews();
+        });
+        if (!DUPES.has(L)) DUPES.set(L, []);
+        DUPES.get(L).push(inp);
+        row.appendChild(inp);
+        const cnt = document.createElement("span");
+        cnt.className = "cnt";
+        row.appendChild(cnt);
+        updateCount(row, inp, L);
+        const dice = document.createElement("button");
+        dice.className = "dice";
+        dice.textContent = "🎲";
+        dice.title = "Re-roll this line from the " + sec.def.role + " bank";
+        dice.onclick = () => {
+          if (L.pinned) return;
+          assignSeedTo(L, sec.def.role, S.family, {}, flavorIds());
+          inp.value = L.text;
+          L.owned = false; L.pinned = false;
+          inp.classList.remove("owned");
+          updateCount(row, inp, L);
+          for (const sib of (DUPES.get(L) || [])) {
+            if (sib === inp) continue;
+            sib.value = L.text;
+            sib.classList.remove("owned");
+            const srow = sib.closest(".row");
+            if (srow) updateCount(srow, sib, L);
+          }
+          saveEdit(si, ri, L);
+          refreshPreviews();
+        };
+        if (!L.pinned) row.appendChild(dice);
+        const pin = document.createElement("button");
+        pin.textContent = L.pinned ? "📍" : "📌";
+        pin.className = L.pinned ? "on" : "";
+        pin.title = L.pinned ? "Unpin (dice can touch this line again)" : "Pin — dice won't touch this line";
+        pin.onclick = () => {
+          L.pinned = !L.pinned;
+          saveEdit(si, ri, L);
+          render();
+        };
+        row.appendChild(pin);
+        if (L.owned) {
+          const clr = document.createElement("button");
+          clr.className = "clear";
+          clr.textContent = "✕";
+          clr.title = "Clear your line — goes back to auto";
+          clr.onclick = () => {
+            L.text = ""; L.owned = false; L.pinned = false; L.prefill = false;
+            inp.value = "";
+            saveEdit(si, ri, L);
+            render();
+          };
+          row.appendChild(clr);
+        }
+        panel.appendChild(row);
+      });
+      // live "as written" read-through of the section — click any line to edit
+      const dl = document.createElement("div");
+      dl.className = "donelab";
+      dl.textContent = "As written — click a line to edit";
+      panel.appendChild(dl);
+      const cmp = document.createElement("div");
+      cmp.className = "done";
+      cmp.id = "cmp" + si;
+      panel.appendChild(cmp);
+    }
+    sheet.appendChild(panel);
+  });
+  refreshPreviews();
+}
+function updateCount(row, inp, L) {
+  const cnt = row.querySelector(".cnt");
+  if (inp.value.trim()) {
+    const n = countSyllables(inp.value);
+    cnt.textContent = "≈" + n;
+    cnt.className = "cnt" + (Math.abs(n - L.syll) <= 1 ? " good" : Math.abs(n - L.syll) <= 2 ? " warn" : "");
+    cnt.title = "Estimated syllables (vowel-count guess). Target: " + L.syll;
+  } else {
+    cnt.textContent = "";
+    cnt.className = "cnt";
+    cnt.title = "";
+  }
+}
+function refreshPreviews() {
+  S.sections.forEach((sec, si) => {
+    const pv = document.getElementById("pv" + si);
+    if (pv) {
+      const src = S.sections.find(s => s.name === sec.mirrorOf && !s.mirrorOf);
+      if (src) pv.innerHTML = src.lines.map(L =>
+        (esc(L.text) || "<span style='color:var(--dim)'>— blank —</span>")).join("\n");
+      return;
+    }
+    const cmp = document.getElementById("cmp" + si);
+    if (cmp) {
+      // never rebuild the block the user is actively typing in
+      if (document.activeElement && cmp.contains(document.activeElement)) return;
+      renderCmpBlock(sec, si, cmp);
+    }
+  });
+}
+function renderCmpBlock(sec, si, cmp) {
+  cmp.innerHTML = sec.lines.map((L, ri) => {
+    if (L.text.trim()) return '<span data-ri="' + ri + '" contenteditable="true" spellcheck="false">' + esc(L.text) + "</span>";
+    const cls = L.hookLine ? "hookblank" : "blank";
+    const ph = L.hookLine ? "★ … the hook" : "…";
+    return '<span class="' + cls + '" data-ri="' + ri + '" contenteditable="true" spellcheck="false">' + ph + "</span>";
+  }).join("");
+  cmp.querySelectorAll("span[data-ri]").forEach(el => {
+    el.addEventListener("focus", () => {
+      const L = sec.lines[+el.dataset.ri];
+      if (!L.text.trim()) el.textContent = ""; // typing starts from empty, not the placeholder
+    });
+    el.addEventListener("input", () => {
+      const ri = +el.dataset.ri;
+      const L = sec.lines[ri];
+      if (el.textContent.includes("\n")) el.textContent = el.textContent.replace(/\n+/g, " "); // keep one line one line
+      L.text = el.textContent;
+      L.owned = el.textContent.trim().length > 0;
+      L.prefill = false;
+      el.classList.remove("blank", "hookblank");
+      // same object may back multiple cmp lines (blues AAB) — keep the sibling in step
+      cmp.querySelectorAll("span[data-ri]").forEach(s2 => {
+        const r2 = +s2.dataset.ri;
+        if (r2 !== ri && sec.lines[r2] === L && document.activeElement !== s2) {
+          s2.textContent = L.text;
+          s2.classList.remove("blank", "hookblank");
+        }
+      });
+      for (const sib of (DUPES.get(L) || [])) {
+        sib.value = L.text;
+        sib.classList.toggle("owned", L.owned);
+        const srow = sib.closest(".row");
+        if (srow) updateCount(srow, sib, L);
+      }
+      saveEdit(si, ri, L);
+      // keep mirrored previews fresh without touching this block
+      S.sections.forEach((sec2, si2) => {
+        if (si2 === si) return;
+        const pv2 = document.getElementById("pv" + si2);
+        if (pv2) {
+          const src2 = sec2.mirrorOf ? S.sections.find(s => s.name === sec2.mirrorOf && !s.mirrorOf) : null;
+          if (src2 && src2.lines.includes(L)) {
+            pv2.innerHTML = src2.lines.map(L2 =>
+              (esc(L2.text) || "<span style='color:var(--dim)'>— blank —</span>")).join("\n");
+          }
+        }
+      });
+    });
+    el.addEventListener("blur", () => {
+      const ri = +el.dataset.ri;
+      const L = sec.lines[ri];
+      if (!el.textContent.trim()) {
+        L.text = ""; L.prefill = false;
+        for (const sib of (DUPES.get(L) || [])) sib.value = "";
+        renderCmpBlock(sec, si, cmp); // restore the placeholder display
+      }
+    });
+  });
+}
+function saveEdit(si, ri, L) {
+  const k = idxKey(si, ri);
+  if (L.owned || L.pinned) S.edits[k] = { text: L.text, pin: !!L.pinned };
+  else delete S.edits[k];
+  saveState();
+}
+function diceSection(si) {
+  const sec = S.sections[si];
+  if (!sec || sec.mirrorOf) return;
+  const usedWords = {};
+  const fl = flavorIds();
+  sec.lines.forEach((L, ri) => {
+    if (L.pinned || L.owned) return;
+    if (L.hookLine) return;
+    const bank = DB.seed_banks[sec.def.role] || [];
+    if (!bank.length) return;
+    assignSeedTo(L, sec.def.role, S.family, usedWords, fl);
+    saveEdit(si, ri, L);
+  });
+  render();
+}
+
+// ---------- export ----------
+function sheetLines(includeStyle, includeExclude) {
+  const ls = liveStyle();
+  const out = [];
+  if (S.title.trim()) { out.push(S.title.trim()); out.push(""); }
+  if (includeStyle) {
+    out.push("===== STYLE =====");
+    out.push(ls.style.replace(/\s+/g, " "));
+    out.push("");
+  }
+  if (includeStyle && includeExclude) {
+    out.push("===== EXCLUDE =====");
+    out.push(ls.exclude);
+    out.push("");
+  }
+  out.push("===== LYRICS =====");
+  for (const sec of S.sections) {
+    out.push(displayHeader(sec));
+    for (const L of sec.lines) out.push(L.text.trim() ? L.text : "(…)");
+    out.push("");
+  }
+  return out;
+}
+function mapLines() {
+  out = ["WORKSHEET MAP — " + liveForm().label];
+  if (S.title.trim()) out.push("Title: " + S.title.trim());
+  if (S.mood !== "any" || S.theme !== "any" || S.style !== "any") {
+    const bits = [];
+    if (S.mood !== "any") bits.push("Mood: " + DB.moods[S.mood].label);
+    if (S.theme !== "any") bits.push("Theme: " + DB.themes[S.theme].label);
+    if (S.style !== "any") bits.push("Style: " + DB.styles[S.style].label);
+    out.push(bits.join(" · "));
+  }
+  out.push("");
+  for (const sec of S.sections) {
+    out.push(displayHeader(sec) + (sec.mirrorOf ? "  [mirror of " + sec.mirrorOf + "]" : ""));
+    if (!sec.mirrorOf) {
+      sec.lines.forEach((L, i) => {
+        out.push("  " + (i + 1) + ". [" + L.rhyme + " · " + L.syll + " syll] "
+          + (L.text || "____" + (L.hookLine ? "  ← THE HOOK" : "")));
+      });
+    }
+    out.push("");
+  }
+  return out;
+}
+function copyText(t) {
+  const fallback = () => { const ta = document.createElement("textarea"); ta.value = t; document.body.appendChild(ta); ta.select(); document.execCommand("copy"); ta.remove(); };
+  if (navigator.clipboard && navigator.clipboard.writeText) {
+    navigator.clipboard.writeText(t).catch(fallback);
+  } else fallback();
+}
+
+// ---------- wiring ----------
+$$("#ver").textContent = "build " + BUILD;
+$$("#btnCopyAll").onclick = () => copyText(sheetLines(true, true).join("\n"));
+$$("#btnCopyStyle").onclick = () => copyText("===== STYLE =====\n" + liveStyle().style.replace(/\s+/g, " "));
+$$("#btnCopyExclude").onclick = () => copyText("===== EXCLUDE =====\n" + liveStyle().exclude);
+$$("#btnCopyLyrics").onclick = () => copyText(sheetLines(false, false).join("\n"));
+$$("#btnCopyMap").onclick = () => copyText(mapLines().join("\n"));
+$$("#titleInput").addEventListener("input", () => { S.title = $$("#titleInput").value; saveState(); });
+$$("#formSelect").addEventListener("change", () => {
+  S.formId = $$("#formSelect").value;
+  S.edits = {}; // different shape — position-keyed edits don't carry over
+  saveState(); build({ keepDirty: false });
+});
+$$("#levelSelect").addEventListener("change", () => {
+  S.level = $$("#levelSelect").value;
+  saveState(); build({ keepDirty: true });
+});
+$$("#moodSelect").addEventListener("change", () => {
+  S.mood = $$("#moodSelect").value;
+  saveState(); build({ keepDirty: true });
+});
+$$("#themeSelect").addEventListener("change", () => {
+  S.theme = $$("#themeSelect").value;
+  saveState(); build({ keepDirty: true });
+});
+$$("#styleSelect").addEventListener("change", () => {
+  S.style = $$("#styleSelect").value;
+  saveState(); render(); // style only feeds the export fields — lines untouched
+});
+$$("#familyBox").addEventListener("change", () => {
+  S.family = $$("#familyBox").checked;
+  saveState(); build({ keepDirty: true });
+});
+$$("#btnReroll").onclick = () => { build({ keepDirty: true }); };
+$$("#btnNew").onclick = () => {
+  if (window.confirm && !confirm("Wipe the whole sheet and roll a fresh scaffold?")) return;
+  S.edits = {}; S.title = "";
+  saveState(); build();
+};
+
+// ---------- boot ----------
+(function boot() {
+  if (!loadState()) {
+    S.formId = Object.keys(DB.forms)[0];
+    fillControls();
+    build();
+  } else {
+    build();
+  }
+})();
+
+// ---------- test hooks ----------
+window.__scaffold_test = {
+  DB, buildScaffold, assignSeedTo, countSyllables, resolveTokens,
+  sheetLines, mapLines, TOKEN_RE,
+  get S() { return S; },
+};
+</script>
+</body>
+</html>
