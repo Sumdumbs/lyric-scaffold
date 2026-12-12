@@ -104,9 +104,63 @@ function pickOne(arr, used) {
   if (used) used.add(i);
   return i;
 }
-function sampleNew(bankLen, usedSet) {
-  const i = pickOne(Array.from({length: bankLen}, (_, k) => k), usedSet);
-  return i;
+// syllable-aware fill: resolve a shortlist of seed candidates, score each
+// against the line's target, then pick a RANDOM winner from the tightest
+// fitting bucket (+-1 syll, else +-2, else closest). Random-within-bucket
+// keeps every reroll a real reroll.
+const SYLL_CAP = 24;   // max candidates resolved per fill
+const SYLL_EARLY = 4;  // stop early once this many land within +-1
+function candidateOrder(poolLen, usedSeeds) {
+  let order = Array.from({ length: poolLen }, (_, i) => i).filter(i => !usedSeeds || !usedSeeds.has(i));
+  if (!order.length) { if (usedSeeds) usedSeeds.clear(); order = Array.from({ length: poolLen }, (_, i) => i); }
+  // Fisher-Yates so every candidate has an equal shot at the cap window
+  for (let i = order.length - 1; i > 0; i--) {
+    const j = randi(i + 1);
+    const t = order[i]; order[i] = order[j]; order[j] = t;
+  }
+  return order.slice(0, SYLL_CAP);
+}
+function resolveCandidates(pool, order, target, family, usedWords, opts) {
+  const cands = [];
+  for (const i of order) {
+    const raw = pool[i];
+    const text = resolveTokens(raw, family, usedWords, opts || {});
+    cands.push({ raw, text, i, d: Math.abs(countSyllables(text) - target) });
+    if (cands.filter(c => c.d <= 1).length >= SYLL_EARLY) break;
+  }
+  return cands;
+}
+function chooseBySyll(cands, target) {
+  // flavor candidates (mood/theme seed lines) get a second lottery ticket
+  // inside the winning bucket — keeps flavor seeds in the game without
+  // loosening the syllable fit.
+  const bucket = arr => {
+    const w = [];
+    for (const c of arr) { w.push(c); if (c.flav) w.push(c); }
+    return w[randi(w.length)];
+  };
+  const in1 = cands.filter(c => c.d <= 1);
+  if (in1.length) return bucket(in1);
+  const in2 = cands.filter(c => c.d <= 2);
+  if (in2.length) return bucket(in2);
+  const m = Math.min.apply(null, cands.map(c => c.d));
+  const best = cands.filter(c => c.d === m);
+  return bucket(best);
+}
+function fillLineFromPool(L, role, family, usedWords, opts, usedSeeds) {
+  const pool = seedPoolFor(role, opts || {});
+  if (!pool.length) return false;
+  const target = L.syll || 1;
+  const cands = resolveCandidates(pool, candidateOrder(pool.length, usedSeeds || null), target, family, usedWords, opts);
+  cands.forEach(c => { c.flav = seedSourceOf(c.raw, role, opts || {}) !== "base"; });
+  const w = chooseBySyll(cands, target);
+  L.text = w.text;
+  L.prefill = true;
+  L.owned = false;
+  L.seedRaw = w.raw;
+  L.seedSrc = seedSourceOf(w.raw, role, opts || {});
+  if (usedSeeds) usedSeeds.add(w.i);
+  return true;
 }
 const TOKEN_RE = /\(([A-Z][A-Z-]*)\)/g;
 const ADULT_WORDS = new Set(DB.adult_words || []);
@@ -191,11 +245,14 @@ function buildScaffold(formId, levelName, family, opts) {
         const hookLine = !!(def.hookLine && i === def.lines - 1);
         let prefill = false, text = "", seedRaw = null, seedSrc = null;
         if (!hookLine && pool.length && prob > 0 && Math.random() < prob) {
+          const cands = resolveCandidates(pool, candidateOrder(pool.length, usedSeeds), syll, family, usedWords, opts);
+          cands.forEach(c => { c.flav = seedSourceOf(c.raw, def.role, opts) !== "base"; });
+          const w = chooseBySyll(cands, syll);
           prefill = true;
-          const si = sampleNew(pool.length, usedSeeds);
-          seedRaw = pool[si];
-          text = resolveTokens(seedRaw, family, usedWords, opts);
-          seedSrc = seedSourceOf(seedRaw, def.role, opts);
+          seedRaw = w.raw;
+          text = w.text;
+          seedSrc = seedSourceOf(w.raw, def.role, opts);
+          usedSeeds.add(w.i);
         }
         lines.push({ text, prefill, rhyme, syll, hookLine, seedRaw, seedSrc });
       }
@@ -220,15 +277,7 @@ function buildScaffold(formId, levelName, family, opts) {
   return sections;
 }
 function assignSeedTo(L, role, family, usedWords, opts) {
-  const pool = seedPoolFor(role, opts || {});
-  if (!pool.length) return false;
-  const raw = pool[randi(pool.length)];
-  L.text = resolveTokens(raw, family, usedWords, opts || {});
-  L.prefill = true;
-  L.owned = false;
-  L.seedRaw = raw;
-  L.seedSrc = seedSourceOf(raw, role, opts || {});
-  return true;
+  return fillLineFromPool(L, role, family, usedWords, opts, null);
 }
 function lineRole(section) { return section.def.role; }
 
@@ -339,7 +388,7 @@ function render() {
     "<br>Flavor: <b style='color:var(--ink)'>" + DB.moods[S.mood].label + "</b> + <b style='color:var(--ink)'>" + DB.themes[S.theme].label +
     "</b> — mood steers the tone words, theme steers the subject words, both steer seed lines." +
     "<br>Sound: <b style='color:var(--ink)'>" + DB.styles[S.style].label + "</b> — feeds the Suno STYLE/EXCLUDE fields." +
-    "<br><span style='color:var(--dim)'>Letters rhyme with their letter (X = free) · the number is your syllable target · gold pin = your line, dice won't touch it · 🎲 per-section also fills blank lines.</span>";
+    "<br><span style='color:var(--dim)'>Letters rhyme with their letter (X = free) · the number is your syllable target · gold pin = your line, dice won't touch it · 🎲 per-section also fills blank lines · autofill aims at each line's syllable target.</span>";
   const sheet = $$("#sheet");
   sheet.innerHTML = "";
   DUPES = new Map(); // rebuilt each render
@@ -706,7 +755,7 @@ $$("#btnNew").onclick = () => {
 
 // ---------- test hooks ----------
 window.__scaffold_test = {
-  DB, buildScaffold, assignSeedTo, countSyllables, resolveTokens,
+  DB, buildScaffold, assignSeedTo, fillLineFromPool, chooseBySyll, resolveCandidates, candidateOrder, countSyllables, resolveTokens,
   sheetLines, mapLines, TOKEN_RE,
   get S() { return S; },
 };

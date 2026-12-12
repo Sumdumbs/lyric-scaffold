@@ -1765,7 +1765,19 @@
       "(PERSON) said don't look (ADVERB-WAYS), but I did",
       "Last night I dreamed of (NOUN-PLURAL)",
       "Rain on the (NOUN), same as yesterday",
-      "Count the (NOUN-PLURAL) on the wall and breathe"
+      "Count the (NOUN-PLURAL) on the wall and breathe",
+      "Cold (NOUN)",
+      "Rain on the (NOUN)",
+      "Same (NOUN) as last week",
+      "(NUMBER) alarms and one (NOUN)",
+      "First light, (ADJECTIVE) sky",
+      "Nobody (VERB-PAST) today",
+      "Morning comes (ADVERB-WAYS)",
+      "Half a (NOUN) left",
+      "The (SOUND) of the (NOUN)",
+      "Quiet (NOUN), don't speak",
+      "Six o'clock, still no (NOUN)",
+      "(TIME) again, here I am"
     ],
     "verse": [
       "I've been (VERB-ING) since the (NOUN) went down",
@@ -1781,7 +1793,19 @@
       "They (VERB-PAST) the (NOUN) and raised the (NOUN)",
       "I got a (ADJECTIVE) feeling in my (BODY-PART) tonight",
       "The (NOUN-PLURAL) want me to (VERB) on command",
-      "Been (VERB-ING) like a (NOUN) since the winter came"
+      "Been (VERB-ING) like a (NOUN) since the winter came",
+      "Rent's due (TIME) again",
+      "I (VERB) on my break",
+      "One (NOUN) in my pocket",
+      "Boss says (VERB)",
+      "Same (NOUN-PLURAL), different day",
+      "The (NOUN) squeaks again",
+      "I count the (NOUN-PLURAL)",
+      "Late shift, low (NOUN)",
+      "Turn the (NOUN), (VERB) the (NOUN)",
+      "My (BODY-PART) knows the way",
+      "Wages gone by (TIME)",
+      "Take the (NOUN) home"
     ],
     "prechorus": [
       "And if I (VERB) now, I'll (VERB) it down",
@@ -1793,7 +1817,17 @@
       "Turn the (NOUN) up, let it (VERB)",
       "If the (NOUN-PLURAL) break, we'll be (ADJECTIVE)",
       "This is the part where the (NOUN) bends",
-      "Say it once for the (NOUN-PLURAL)"
+      "Say it once for the (NOUN-PLURAL)",
+      "Hold the (NOUN)",
+      "Ready or not, they (VERB)",
+      "One more time, let me (VERB)",
+      "Don't blink, don't (VERB)",
+      "Can you hear the (NOUN-PLURAL)?",
+      "Say my name, say (NOUN)",
+      "Now or never, (ADVERB-WAYS)",
+      "Say the word, (VERB)",
+      "Deep breath, (NOUN)",
+      "Wait for it, now (VERB)"
     ],
     "chorus": [
       "We don't (VERB) for the (NOUN), we (VERB) for the (NOUN-PLURAL)",
@@ -1807,7 +1841,17 @@
       "Rise up, (ADJECTIVE) and (ADJECTIVE)",
       "This is the sound of the (NOUN) coming down",
       "You can't (VERB) the (NOUN) out of us",
-      "Lights go (ADJECTIVE), but we still (VERB)"
+      "Lights go (ADJECTIVE), but we still (VERB)",
+      "We (VERB) loud, we (VERB) proud",
+      "Sing it now, sing it (ADVERB-WAYS)",
+      "Hold the (NOUN) high",
+      "Lights up, (ADJECTIVE) night",
+      "We are here, we are (ADJECTIVE)",
+      "Louder than the (NOUN-PLURAL)",
+      "This is our (NOUN)",
+      "Raise your (BODY-PART) to the (NOUN)",
+      "All night, we (VERB)",
+      "Shout it (ADVERB-WAYS)"
     ],
     "bridge": [
       "I remember when the (NOUN) was (ADJECTIVE)",
@@ -1819,7 +1863,17 @@
       "Somewhere a (NOUN) is (VERB-ING) without me",
       "I'd (VERB) it all again, but (ADVERB-WAYS)",
       "The secret of the (NOUN-PLURAL) is the (NOUN)",
-      "Under the (NOUN), I built you a (NOUN)"
+      "Under the (NOUN), I built you a (NOUN)",
+      "I was (ADJECTIVE), you were (ADJECTIVE)",
+      "What if I (VERB-PAST)?",
+      "Stay with me, just (TIME)",
+      "Remember the (NOUN)",
+      "Once I (VERB-PAST) a (NOUN)",
+      "Still (VERB-ING) in the (NOUN)",
+      "Is it too late to (VERB)?",
+      "One small (NOUN), one small (NOUN)",
+      "Tell me the truth, tell me (ADVERB-WAYS)",
+      "Someday the (NOUN-PLURAL) will (VERB)"
     ],
     "outro": [
       "And the (NOUN) keeps (VERB-ING) on",
@@ -1830,7 +1884,17 @@
       "Leave the (NOUN) burning on the (NOUN)",
       "That's all, folks — the (NOUN) is (ADJECTIVE)",
       "I'll be (VERB-ING) in (PLACE) if you need me",
-      "The door swings (ADJECTIVE) behind me"
+      "The door swings (ADJECTIVE) behind me",
+      "Goodnight, (NOUN)",
+      "Lights out, (ADVERB-WAYS)",
+      "Let it (VERB)",
+      "Keep the (NOUN) warm",
+      "See you on the (NOUN)",
+      "Walk on, (PERSON)",
+      "That's all, (NOUN)",
+      "Lift the (NOUN), lift the (NOUN)",
+      "The end of the (NOUN)",
+      "Done and (ADJECTIVE)"
     ],
     "refrain": [
       "And the (NOUN) rolls on, the (NOUN) rolls on",
@@ -1841,7 +1905,15 @@
       "As long as the (NOUN) keeps (VERB-ING)",
       "That's the (NOUN) they can't (VERB)",
       "Sing me the (NOUN) one more time",
-      "The (NOUN) remembers, even if you don't"
+      "The (NOUN) remembers, even if you don't",
+      "Over and over, the (NOUN) goes",
+      "Down to the (NOUN) we (VERB)",
+      "Keep the (NOUN-PLURAL) ringing",
+      "Same old (NOUN), same old (NOUN)",
+      "Until the (NOUN) comes home",
+      "On and on the (NOUN-PLURAL)",
+      "It goes (ADVERB-WAYS) on",
+      "Round and round the (NOUN)"
     ]
   },
   "word_bank": {
@@ -3318,7 +3390,9 @@
         "Cold (NOUN) morning and the (NOUN) is already (ADJECTIVE)",
         "(TIME) and I'm already (ADJECTIVE)",
         "The (NOUN) had it coming since (NUMBER)",
-        "I didn't start this — I'm (VERB-ING) it"
+        "I didn't start this — I'm (VERB-ING) it",
+        "Hot from the first (NOUN)",
+        "Up before the (NOUN)"
       ],
       "verse": [
         "I (VERB-PAST) the (NOUN) and called it mercy",
@@ -3328,7 +3402,9 @@
         "You can keep your (NOUN), keep your (NOUN-PLURAL), keep every (ADJECTIVE) sorry",
         "I've been (ADJECTIVE) since (PERSON) opened their (BODY-PART)",
         "Put my (NOUN) where they could see it — they (VERB-PAST) anyway",
-        "Now I (VERB) in my sleep and wake up (VERB-ING)"
+        "Now I (VERB) in my sleep and wake up (VERB-ING)",
+        "I (VERB) my teeth",
+        "Hot under the (NOUN)"
       ],
       "prechorus": [
         "And if I (VERB) now, it's (ADJECTIVE)",
@@ -3344,19 +3420,25 @@
         "I'll (VERB) the whole (PLACE) down with my (BODY-PART)",
         "Every (SOUND) is my name being called",
         "You wanted (ADJECTIVE) — here it is, (VERB-ING)",
-        "Don't (VERB) me to my (NOUN) — my (NOUN) answers"
+        "Don't (VERB) me to my (NOUN) — my (NOUN) answers",
+        "Burn it all, (ADVERB-WAYS)",
+        "Rage till the (NOUN) breaks"
       ],
       "bridge": [
         "I used to (VERB) small — now I (VERB) (ADVERB-WAYS)",
         "Even the (NOUN) has a breaking point",
         "Even (PERSON) crossed the (NOUN) to get away from me",
-        "I tried (VERB-ING) it out; it (VERB-PAST) back"
+        "I tried (VERB-ING) it out; it (VERB-PAST) back",
+        "I (VERB-PAST) the door",
+        "Colder now, (ADVERB-WAYS)"
       ],
       "outro": [
         "Leave the (NOUN) smoking — we're done here",
         "And the (NOUN) can (VERB) itself tonight",
         "Take the (NOUN-PLURAL), take the (NOUN) — take everything but the (NOUN)",
-        "And I'll still be (ADJECTIVE) when the (NOUN) stops (VERB-ING)"
+        "And I'll still be (ADJECTIVE) when the (NOUN) stops (VERB-ING)",
+        "Still (VERB-ING)",
+        "Ash and (NOUN-PLURAL)"
       ],
       "refrain": [
         "That's enough — (VERB) it down",
@@ -3370,7 +3452,9 @@
         "(TIME), and your side of the (NOUN) is warm",
         "I (VERB-PAST) the (NOUN) just to hear it hum",
         "You left the (NOUN) warm on my side",
-        "(PERSON) said love looks like (VERB-ING) the (NOUN) without being asked"
+        "(PERSON) said love looks like (VERB-ING) the (NOUN) without being asked",
+        "Warm like the (NOUN)",
+        "Soft (NOUN), slow (NOUN)"
       ],
       "verse": [
         "I keep your (BODY-PART) in the pocket of my (NOUN)",
@@ -3380,7 +3464,9 @@
         "You (VERB-PAST) the (NOUN) I was too (ADJECTIVE) to touch",
         "I keep your (NOUN-PLURAL) in the (NOUN) with the good (NOUN-PLURAL)",
         "(PLACE) smells like (TIME) and your (BODY-PART)",
-        "Hold my (BODY-PART) — tell me the (NOUN) can wait"
+        "Hold my (BODY-PART) — tell me the (NOUN) can wait",
+        "I kept your (NOUN) for you",
+        "Gentle with the (NOUN-PLURAL)"
       ],
       "prechorus": [
         "Don't (VERB) off yet, the (NOUN) is still warm",
@@ -3402,13 +3488,17 @@
         "I (VERB-PAST) your name into the (NOUN)",
         "If you (VERB) away, take the (NOUN) — it misses you",
         "Even the (SOUND) gets (ADJECTIVE) when you (VERB)",
-        "I (VERB-PAST) your name into the (NOUN) and it rhymed"
+        "I (VERB-PAST) your name into the (NOUN) and it rhymed",
+        "Don't go, not (ADVERB-WAYS)",
+        "I wrote you a (NOUN)"
       ],
       "outro": [
         "Kiss the (NOUN) goodnight for me",
         "The (NOUN) takes the long way home with you",
         "Sleep, love — the (NOUN-PLURAL) can wait",
-        "I'll be (VERB-ING) right here till (TIME)"
+        "I'll be (VERB-ING) right here till (TIME)",
+        "Sleep now, (PERSON)",
+        "Soft as (NOUN-PLURAL)"
       ],
       "refrain": [
         "Stay (ADJECTIVE), stay here",
@@ -3422,7 +3512,9 @@
         "(TIME) and the (NOUN) is still (ADJECTIVE)",
         "There's a (NOUN) where your (NOUN) used to be",
         "They (VERB-PAST) the lights at (TIME) — I kept one burning",
-        "There's a (NOUN) at the door that looks just like you"
+        "There's a (NOUN) at the door that looks just like you",
+        "Cold wind, cold (NOUN)",
+        "No (SOUND) tonight"
       ],
       "verse": [
         "Your (NOUN) still sits on the (NOUN), getting (ADJECTIVE)",
@@ -3432,7 +3524,9 @@
         "I (VERB-PAST) every (NOUN) you ever touched — they're all (ADJECTIVE) now",
         "(PLACE) still has your (NOUN) in the wall",
         "I keep the (NOUN) charged, the (NOUN-PLURAL) folded, the porch light (ADJECTIVE)",
-        "Some nights the (SOUND) is just you (VERB-ING) in the kitchen"
+        "Some nights the (SOUND) is just you (VERB-ING) in the kitchen",
+        "It follows me (ADVERB-WAYS)",
+        "The (NOUN) knows my name"
       ],
       "prechorus": [
         "And I'm (VERB-ING) in the (NOUN) where you left me",
@@ -3448,19 +3542,25 @@
         "I'm still (VERB-ING) for a (NOUN) that isn't coming home",
         "Every (ADJECTIVE) room still says your name",
         "Come back (ADVERB-WAYS) — I don't care how",
-        "The (NOUN) has forgotten you; I (VERB-PAST) not to"
+        "The (NOUN) has forgotten you; I (VERB-PAST) not to",
+        "Voices in the (NOUN-PLURAL)",
+        "I hear them (VERB-ING)"
       ],
       "bridge": [
         "I (VERB-PAST) your chair at the (NOUN)",
         "Even the (SOUND) sounds like you now",
         "I (VERB-PAST) your (NOUN) in the ground; it keeps (VERB-ING)",
-        "There's a (NOUN) missing from each of my (NOUN-PLURAL)"
+        "There's a (NOUN) missing from each of my (NOUN-PLURAL)",
+        "Was it ever (ADJECTIVE)?",
+        "Morning won't (VERB)"
       ],
       "outro": [
         "Let the (NOUN) go (ADJECTIVE) one last time",
         "And the (NOUN) keeps (VERB-ING) for you",
         "Leave the (NOUN) on the (NOUN) — in case",
-        "And (PLACE) keeps (VERB-ING) your name to itself"
+        "And (PLACE) keeps (VERB-ING) your name to itself",
+        "Gone by (TIME)",
+        "Quiet on the (NOUN)"
       ],
       "refrain": [
         "You're still (VERB-ING) somewhere",
@@ -3474,7 +3574,9 @@
         "There's a (NOUN) in the street and it's (ADJECTIVE)",
         "We gathered at (TIME) by (PLACE)",
         "We came with (NOUN-PLURAL) and left with (NOUN-PLURAL)",
-        "The (NOUN) was locked; we (VERB-PAST) anyway"
+        "The (NOUN) was locked; we (VERB-PAST) anyway",
+        "Still here, still (ADJECTIVE)",
+        "Born (VERB-ING)"
       ],
       "verse": [
         "They (VERB-PAST) the (NOUN), we built a (NOUN)",
@@ -3484,7 +3586,9 @@
         "They (VERB-PAST) our (NOUN) — we (VERB-PAST) theirs right back",
         "Impossible, they said — (ADVERB-WAYS) is how we (VERB)",
         "Every (NOUN) they take, we plant a (NOUN)",
-        "My (BODY-PART)'s tired; my (BODY-PART)'s loud"
+        "My (BODY-PART)'s tired; my (BODY-PART)'s loud",
+        "I won't (VERB) for it",
+        "Down once, up (NUMBER)"
       ],
       "prechorus": [
         "One more (NOUN) and the (NOUN) is ours",
@@ -3506,13 +3610,17 @@
         "They counted us out at (TIME) — wrong",
         "The (NOUN) is a (NOUN) we carry together",
         "Even (PERSON) is holding a (NOUN) now",
-        "The (NOUN) said no — the (NOUN-PLURAL) said watch us"
+        "The (NOUN) said no — the (NOUN-PLURAL) said watch us",
+        "Even if the (NOUN) falls",
+        "I'll (VERB) anyway"
       ],
       "outro": [
         "Hold the line — the (NOUN) is watching",
         "And we'll still be (VERB-ING) come (TIME)",
         "We'll still be (VERB-ING) come (TIME)",
-        "Goodnight, (NOUN) — we own the (NOUN) now"
+        "Goodnight, (NOUN) — we own the (NOUN) now",
+        "Not today, (NOUN)",
+        "Still standing (ADVERB-WAYS)"
       ],
       "refrain": [
         "Together, (ADJECTIVE), unbowed",
@@ -3526,7 +3634,9 @@
         "I woke up (ADVERB-WAYS) in a (NOUN)",
         "(NUMBER) (NOUN-PLURAL) sit in judgment of my (NOUN)",
         "The (NOUN) started it — the (NOUN) made it weird",
-        "Per the prophecy, I (VERB) at dawn"
+        "Per the prophecy, I (VERB) at dawn",
+        "The (NOUN) hums flat",
+        "What if the (NOUN)?"
       ],
       "verse": [
         "My (NOUN) filed a complaint with the (NOUN)",
@@ -3536,7 +3646,9 @@
         "My (BODY-PART) owes the (NOUN) money",
         "I (VERB-PAST) the (NOUN) on a dare; it (VERB-PAST) back",
         "The (NOUN-PLURAL) are unionizing and naming me",
-        "It was (ADJECTIVE) until the (NOUN) started (VERB-ING)"
+        "It was (ADJECTIVE) until the (NOUN) started (VERB-ING)",
+        "My (NOUN) keeps (VERB-ING) me",
+        "Two (NOUN-PLURAL), one hat"
       ],
       "prechorus": [
         "If I (VERB) now, does the (NOUN) notice?",
@@ -3558,13 +3670,17 @@
         "Turns out the (NOUN) was a (NOUN) all along",
         "(PERSON-PLURAL) asked for my (NOUN) number",
         "The (NOUN) revealed itself to be (NUMBER) (NOUN-PLURAL)",
-        "And lo, (PERSON-PLURAL) did (VERB)"
+        "And lo, (PERSON-PLURAL) did (VERB)",
+        "I dreamed the (NOUN) (VERB-PAST)",
+        "Why is the (NOUN) blue?"
       ],
       "outro": [
         "And the (NOUN) (VERB-PAST) off into (PLACE)",
         "Thank you for (VERB-ING) tonight's (NOUN)",
         "Thank you for (VERB-ING) the (NOUN)",
-        "The (SOUND) means it's over — probably"
+        "The (SOUND) means it's over — probably",
+        "Well. That (VERB-PAST)",
+        "Same time tomorrow, (NOUN)"
       ],
       "refrain": [
         "It's all (ADJECTIVE) (NOUN) all the way down",
@@ -3578,7 +3694,9 @@
         "(TIME). The (NOUN) is on. The (NOUN) is off.",
         "I'm (VERB-ING) through the (NOUN-PLURAL) again",
         "(NUMBER) more (NOUN-PLURAL) and I can go home",
-        "The (NOUN) is (ADJECTIVE) — same as always"
+        "The (NOUN) is (ADJECTIVE) — same as always",
+        "Gray morning, gray (NOUN)",
+        "No sound, no (NOUN)"
       ],
       "verse": [
         "I (VERB-PAST) a (NOUN) and felt (ADJECTIVE)",
@@ -3588,7 +3706,9 @@
         "I (VERB-PAST) six hours in (PLACE) — in my defense, the (NOUN)",
         "Somebody asked how I was; I said (ADVERB-WAYS)",
         "The (NOUN) closes, the (NOUN) opens, I (VERB) in between",
-        "I've been (VERB-ING) on autopilot since (TIME)"
+        "I've been (VERB-ING) on autopilot since (TIME)",
+        "Same (NOUN) every day",
+        "Half awake, half (NOUN)"
       ],
       "prechorus": [
         "Don't (VERB) me — I already (VERB-PAST)",
@@ -3610,13 +3730,17 @@
         "I used to (VERB) at the (NOUN)",
         "Now the (SOUND) is just a (SOUND)",
         "I used to (VERB) the (NOUN) — now I just (VERB) it",
-        "The (SOUND), and the (SOUND), and then more (SOUND)"
+        "The (SOUND), and the (SOUND), and then more (SOUND)",
+        "Too tired to (VERB)",
+        "It's all (ADVERB-WAYS) now"
       ],
       "outro": [
         "And nothing (VERB-PAST), and nothing (VERB-PAST)",
         "The (NOUN) hums, the (NOUN) waits",
         "And that's the whole (NOUN) — goodnight",
-        "(PLACE) hums; I (VERB) along (ADVERB-WAYS)"
+        "(PLACE) hums; I (VERB) along (ADVERB-WAYS)",
+        "Lights on, nobody (VERB)",
+        "Just the (NOUN), humming"
       ],
       "refrain": [
         "All of this, and (ADJECTIVE)",
@@ -3632,7 +3756,9 @@
         "Roll call, dawn, (NOUN)-flavored coffee",
         "(NUMBER) more shifts til the (NOUN) clears",
         "Clock in, clock out, (NOUN) in between",
-        "First shift: (NOUN)-flavored (NOUN)"
+        "First shift: (NOUN)-flavored (NOUN)",
+        "Breakroom (NOUN), stale",
+        "Lunch bag, hard (NOUN)"
       ],
       "verse": [
         "They (VERB-PAST) my hours and called it (NOUN)",
@@ -3642,7 +3768,9 @@
         "The (NOUN) said 'lean staffing' — I said (VERB) off",
         "Forty (NOUN-PLURAL) and a (ADJECTIVE) (NOUN) to show",
         "They (VERB-PAST) the schedule on a (TIME) again",
-        "My (NOUN) still smells like (PLACE)"
+        "My (NOUN) still smells like (PLACE)",
+        "Back on the (NOUN) line",
+        "Zeros on my (NOUN)"
       ],
       "prechorus": [
         "Overtime pay for (ADJECTIVE) dreams",
@@ -3664,13 +3792,17 @@
         "(PERSON) says we're family — the (NOUN) says otherwise",
         "Every (NOUN) I've earned has somebody's name on it",
         "(PERSON) used to carry a (NOUN) like the rest of us",
-        "I (VERB-PAST) my (NOUN) for this — all (NUMBER) years of it"
+        "I (VERB-PAST) my (NOUN) for this — all (NUMBER) years of it",
+        "My (NOUN) hurts in (PLACE)",
+        "They call it (NOUN)"
       ],
       "outro": [
         "Punch out — the (NOUN) hums all night without me",
         "Sell the (NOUN), keep the (NOUN-PLURAL)",
         "Punch out — the (NOUN) knows the way home",
-        "Leave the (NOUN) to the (NOUN-PLURAL)"
+        "Leave the (NOUN) to the (NOUN-PLURAL)",
+        "Clock out, (NOUN)",
+        "Done for today, (NOUN)"
       ],
       "refrain": [
         "Forty hours, (NUMBER) reasons to (VERB)",
@@ -3684,7 +3816,9 @@
         "First (TIME) over the (NOUN), cold as a (NOUN)",
         "(NUMBER) miles of (NOUN-PLURAL) to the county line",
         "The (NOUN)'s still there — the town is, anyway",
-        "(NUMBER) miles of (NOUN-PLURAL) and then home"
+        "(NUMBER) miles of (NOUN-PLURAL) and then home",
+        "Dust on the (NOUN-PLURAL)",
+        "Old sign, faded (ADJECTIVE)"
       ],
       "verse": [
         "They closed the (NOUN), painted (ADJECTIVE) on the windows",
@@ -3694,7 +3828,9 @@
         "They closed the (NOUN) the year I (VERB-PAST) school",
         "(PERSON) still mows the (NOUN) that isn't theirs",
         "I (VERB) the (NOUN) past (PLACE) slow enough to remember",
-        "The (NOUN-PLURAL) on the (NOUN) spell the year we left"
+        "The (NOUN-PLURAL) on the (NOUN) spell the year we left",
+        "Twenty years, same (NOUN)",
+        "Green paint under gray (NOUN)"
       ],
       "prechorus": [
         "Get out or get (ADJECTIVE) — there's no third door",
@@ -3710,13 +3846,17 @@
         "We held on till the (NOUN) let go",
         "Same (NOUN), same (NOUN), different (ADJECTIVE) year",
         "(PLACE) still echoes when it's (ADJECTIVE)",
-        "This town'd (VERB) if you let it — don't let it"
+        "This town'd (VERB) if you let it — don't let it",
+        "It rusts, it (VERB-PAST)",
+        "We don't fix (NOUN-PLURAL) anymore"
       ],
       "bridge": [
         "Even the (NOUN-PLURAL) knew my name here",
         "(PERSON) keeps a stool warm for a ghost",
         "I (VERB-PAST) my name in the (NOUN) outside (PLACE)",
-        "Even (PERSON-PLURAL) wave like they're sorry now"
+        "Even (PERSON-PLURAL) wave like they're sorry now",
+        "Once this (NOUN) was (ADJECTIVE)",
+        "Charcoal city, last (NOUN)"
       ],
       "outro": [
         "Drive slow past the (NOUN) — nobody's watching",
@@ -3768,13 +3908,17 @@
         "I (VERB-PAST) you the way the (NOUN) does",
         "You were the (NOUN) I kept losing",
         "I (VERB-PAST) your (NOUN) in my pocket; it's still there",
-        "Even (PERSON) could see it from (PLACE)"
+        "Even (PERSON) could see it from (PLACE)",
+        "Kiss me, then (VERB)",
+        "Your (NOUN) on my (BODY-PART)"
       ],
       "outro": [
         "Leave the (NOUN) on — I like the dark like this",
         "You'll be a (ADJECTIVE) (NOUN) by now",
         "Keep the (NOUN) — it always looked better on you",
-        "See you at (TIME), if the (NOUN) lets me"
+        "See you at (TIME), if the (NOUN) lets me",
+        "Stay the night, (PERSON)",
+        "One more (NOUN) with you"
       ],
       "refrain": [
         "All I ever (VERB) is you",
@@ -3788,7 +3932,9 @@
         "The (NOUN) is down again",
         "(NUMBER) notifications where my (NOUN) used to be",
         "The (NOUN) is up (NUMBER) percent — of nothing",
-        "Sign in with your (NOUN); we'll take it from there"
+        "Sign in with your (NOUN); we'll take it from there",
+        "Easy money, hard (NOUN)",
+        "Shine the (NOUN), sell it"
       ],
       "verse": [
         "They (VERB-PAST) our data and called it (NOUN)",
@@ -3798,7 +3944,9 @@
         "(PERSON) said 'move fast, (VERB) things' — I (VERB-PAST) my (NOUN)",
         "I (VERB-PAST) the (NOUN) and it (VERB-PAST) into (NUMBER) (NOUN-PLURAL)",
         "Your (NOUN) has been (ADJECTIVE) by the (NOUN)",
-        "The (NOUN-PLURAL) are (VERB-ING); we're all (VERB-ING)"
+        "The (NOUN-PLURAL) are (VERB-ING); we're all (VERB-ING)",
+        "Smile wide, take the (NOUN)",
+        "Buy low, (VERB) high"
       ],
       "prechorus": [
         "Login, (VERB), repeat",
@@ -3820,13 +3968,17 @@
         "Even the (NOUN) has a (NOUN) now",
         "(PERSON)'s an idea with a lease",
         "I (VERB-PAST) my (NOUN-PLURAL) on the idea; the idea (VERB-PAST)",
-        "Even the (NOUN) has a (NOUN) now — we're all (VERB-ING)"
+        "Even the (NOUN) has a (NOUN) now — we're all (VERB-ING)",
+        "It's all a (NOUN)",
+        "Cut me in, (NUMBER) percent"
       ],
       "outro": [
         "Log off — the (NOUN) never sleeps anyway",
         "The (NOUN) keeps (VERB-ING) without us",
         "Log off — the (NOUN) keeps (VERB-ING) either way",
-        "It was never about the (NOUN); it was the (NOUN)"
+        "It was never about the (NOUN); it was the (NOUN)",
+        "Count it twice, (VERB)",
+        "Cash the (NOUN), run"
       ],
       "refrain": [
         "Forever billing, forever (ADJECTIVE)",
@@ -3840,7 +3992,9 @@
         "There's a (NOUN) outside (PLACE)",
         "(NUMBER) of us at the (NOUN) by dawn",
         "They turned the (NOUN) off; we (VERB-PAST) the (NOUN) back on",
-        "There's a (NOUN) on the door they can't (VERB) off"
+        "There's a (NOUN) on the door they can't (VERB) off",
+        "Gather the (NOUN-PLURAL)",
+        "First light, first (NOUN)"
       ],
       "verse": [
         "The (NOUN-PLURAL) voted — we walk at (TIME)",
@@ -3850,7 +4004,9 @@
         "We (VERB-PAST) the (NOUN) and held (PLACE)",
         "First (NUMBER) of us, then (NUMBER), then them",
         "(PERSON) crossed the line; we (VERB-PAST) wider",
-        "Every (NOUN) we (VERB) builds the (NOUN) they fear"
+        "Every (NOUN) we (VERB) builds the (NOUN) they fear",
+        "Everyone (VERB)s at once",
+        "Block the (NOUN), hold it"
       ],
       "prechorus": [
         "Don't (VERB) again — not this (TIME)",
@@ -3872,13 +4028,17 @@
         "They own the (NOUN) — we own the (NOUN-PLURAL)",
         "Freedom's a (NOUN) you build, not buy",
         "They (VERB-PAST) our (NOUN) and called it progress",
-        "(PERSON-PLURAL) keep showing up — that's the (NOUN) of it"
+        "(PERSON-PLURAL) keep showing up — that's the (NOUN) of it",
+        "They can't (VERB) all of us",
+        "No way (ADVERB-WAYS) but through"
       ],
       "outro": [
         "Hold the (NOUN) til the (NOUN-PLURAL) come home",
         "(PLACE) is quiet — we won",
         "The (SOUND) this morning was ours",
-        "We'll still be (VERB-ING) when the (TIME) gets here"
+        "We'll still be (VERB-ING) when the (TIME) gets here",
+        "One down, ten (VERB-ING)",
+        "Until every (NOUN) falls"
       ],
       "refrain": [
         "The (NOUN) belongs to the people",
@@ -3892,7 +4052,9 @@
         "(TIME), a full (NOUN), half a tank of (NOUN)",
         "Coffee at (PLACE), then state lines",
         "(TIME), and the (NOUN) is still (ADJECTIVE)",
-        "The tank's half full of (NOUN) and half of (NOUN)"
+        "The tank's half full of (NOUN) and half of (NOUN)",
+        "Full tank, no (NOUN)",
+        "Exit (NUMBER), no lights"
       ],
       "verse": [
         "I (VERB-PAST) past the (NOUN) at (TIME)",
@@ -3902,7 +4064,9 @@
         "I (VERB-PAST) a (NUMBER)-mile (NOUN) to shake the (NOUN)",
         "(PERSON) waved me through without looking up",
         "One more (NOUN) and I'll (VERB) the state line",
-        "The (NOUN-PLURAL) get (ADJECTIVE) past the county line"
+        "The (NOUN-PLURAL) get (ADJECTIVE) past the county line",
+        "Hundred miles of (NOUN-PLURAL)",
+        "Truck stops smell like (PLACE)"
       ],
       "prechorus": [
         "Don't (VERB) home — not yet",
@@ -3930,7 +4094,9 @@
         "And the (NOUN) keeps (VERB-ING) westward",
         "Sell the (NOUN), keep the (NOUN) — see you at (PLACE)",
         "And the (NOUN) keeps (VERB-ING) on without us",
-        "One more (NOUN), then (PLACE)"
+        "One more (NOUN), then (PLACE)",
+        "Headlights, then (NOUN)",
+        "Ride on, (ADVERB-WAYS)"
       ],
       "refrain": [
         "Ten more miles, one more (NOUN)",

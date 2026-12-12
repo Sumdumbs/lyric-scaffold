@@ -100,6 +100,20 @@ assert(T.countSyllables("polite") === 2, "syll: polite=2");
 assert(T.countSyllables("the") === 1, "syll: the=1");
 assert(T.countSyllables("receipts") === 2, "syll: receipts=2");
 assert(T.countSyllables("I woke up early") === 5, "syll: I woke up early=5");
+// --- syllable-aware fill: winner always comes from the tightest bucket with candidates ---
+for (let i = 0; i < 20; i++) assert(T.chooseBySyll([{ d: 6 }, { d: 1 }, { d: 5 }, { d: 9 }], 0).d <= 1, "fill picks from the +-1 bucket");
+for (let i = 0; i < 20; i++) assert(T.chooseBySyll([{ d: 6 }, { d: 2 }, { d: 5 }, { d: 9 }], 0).d <= 2, "fill falls back to the +-2 bucket");
+for (let i = 0; i < 20; i++) assert(T.chooseBySyll([{ d: 6 }, { d: 4 }, { d: 5 }], 0).d === 4, "fill picks the closest when no bucket fits");
+// integration: pre-filled lines track their targets closely across many builds
+let drift = 0, filled = 0;
+for (let i = 0; i < 20; i++) {
+  const secs = T.buildScaffold("pop-anthem", "near-final", false, {});
+  for (const s of secs) if (s.lines.length && s.def.role !== "refrain") for (const L of s.lines) {
+    if (L.text.trim()) { drift += Math.abs(T.countSyllables(L.text) - L.syll); filled++; }
+  }
+}
+assert(filled > 0, "near-final has pre-filled lines to measure");
+assert(drift / filled <= 1.5, "average syll drift stays tight (avg " + (drift / filled).toFixed(2) + ")");
 
 // --- export shape (booted sheet = pop-anthem, worksheet level) ---
 assert(T.S.formId === "pop-anthem", "booted with pop-anthem");
